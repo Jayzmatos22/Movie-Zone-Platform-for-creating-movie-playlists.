@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;900&display=swap" rel="stylesheet">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MovieZone</title>
+</head>
+<body>
+<header>
+    <div class="topBar flex justify-between items-center px-8 text-white drop-shadow-lg font-black antialiased">
+        <span>Movie Zone</span>
+
+        <a th:href="@{/list-movies}" class="text-sm font-normal hover:text-[#fefcbe] transition-colors no-underline">
+            Minha Playlist <i class="bi bi-chevron-right"></i>
+        </a>
+    </div>
+</header>
+<header class="flex justify-center items-center min-h-screen">
+    <div class="movieInitial cursor-pointer flex flex-col items-center justify-center gap-6 p-6">
+
+        <div class="subtitleMovieRegister transition-all font-['Bebas_Neue'] text-4xl tracking-widest">
+            Monte sua Playlist de Filmes
+        </div><br>
+
+        <form th:action="@{/add-movie}" th:object="${movieModel}" method="POST" class="flex flex-col gap-6 items-center w-full">
+
+            <div class="flex flex-col gap-4 items-center w-full">
+                <input type="text" th:field="*{nameMovie}" id="nameMovie"
+                       class="placeholder-white font-black rounded-full p-2 w-full text-black"
+                       placeholder="Nome do filme">
+
+                <input type="number" th:field="*{rateMovie}" id="rateMovie" step="0.1" min="0" max="10.0"
+                       class="placeholder-white font-black rounded-full p-2 w-full text-black"
+                       placeholder="Nota do filme (0-10.0)">
+
+                <input type="date" th:field="*{dateViewMovie}" id="dateView"
+                       class="placeholder-white rounded-full font-black p-2 w-full text-black">
+            </div>
+
+            <div class="animation font text-white text-center font-sans tracking-widest drop-shadow-lg antialiased font-black hover:scale-410 transition-transform duration-900">
+                A ARTE É VIDA, E VIDA É CINEMA
+            </div>
+
+            <button type="submit" class="adicionarHistorico antialised font-black text-center rounded-full py-3">
+                Adicionar filme
+            </button>
+        </form>
+    </div>
+    <div id="toast-sucess" th:if="${sucesso}"
+         class="toast-notificacao fixed bottom-10 left-1/2 -translate-x-1/2 z-50 w-full max-w-md bg-[#2200a9] text-white px-6 py-3 rounded-full font-black shadow-lg border border-white text-center transition-opacity duration-500">
+        <i class="bi bi-check-circle-fill mr-2"></i>
+        <span th:text="${sucesso}"></span>
+    </div>
+
+    <div id="toast-error" th:if="${erro}"
+         class="toast-notificacao fixed bottom-10 left-1/2 -translate-x-1/2 z-50 w-full max-w-md bg-red-600 text-white px-6 py-3 rounded-full font-black shadow-lg border border-white text-center transition-opacity duration-500">
+        <i class="bi bi-exclamation-triangle-fill mr-2"></i>
+        <span th:text="${erro}"></span>
+    </div>
+</header>
+<script>
+    window.onload = function() {
+        const alertas = document.querySelectorAll('.toast-notificacao');
+        alertas.forEach((el) => {
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.6s ease';
+                setTimeout(() => el.remove(), 600);
+            }, 3000);
+        });
+    };
+</script>
+</body>
+</html>

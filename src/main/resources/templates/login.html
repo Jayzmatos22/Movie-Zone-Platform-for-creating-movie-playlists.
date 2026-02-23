@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <title>Login - MovieZone</title>
+</head>
+<body class="login-page"> <header>
+    <div class="topBar text-white drop-shadow-lg font-black antialiased">Movie Zone</div>
+</header>
+
+<header class="flex justify-center items-center min-h-screen">
+    <form th:action="@{/login-usuario}" method="POST" class="movieInitial flex flex-col items-center justify-start gap-4 p-6 pt-24 relative">
+
+        <div class="subtitleMovie font-['Bebas_Neue'] text-4xl tracking-widest absolute top-0 w-full left-0">
+            Acesse sua Conta
+        </div>
+
+        <div class="h-12 flex items-center justify-center w-full mt-4">
+            <div th:if="${erro}" class="bg-red-900/80 border border-red-500 text-white px-4 py-1 rounded-md text-xs font-bold animate-pulse">
+                <p th:text="${erro}"></p>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-4 items-center w-full">
+            <input type="text" name="userEmail" id="userEmailLogin" class="antialised" placeholder="Email de usuário">
+            <input type="password" name="userPassword" id="userPasswordLogin" class="antialised" placeholder="Senha">
+        </div>
+
+        <button type="submit" class="register antialised font-black text-center rounded-full w-full py-2 cursor-pointer hover:opacity-90 mt-2">
+            Entrar
+        </button>
+
+        <a th:href="@{/cadastrar}" class="text-white text-xs hover:underline">Novo por aqui? Crie sua conta</a>
+    </form>
+</header>
+</body>
+</html>

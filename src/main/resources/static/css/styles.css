@@ -1,0 +1,442 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-image: linear-gradient(rgba(4, 4, 4, 0.6), rgba(138, 16, 46, 0.6), rgba(0, 0, 0, 0.5)),
+    url("https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1925&auto=format&fit=crop");
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;;
+}
+
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-image: linear-gradient(rgba(50, 5, 43, 0.6), rgba(78, 10, 27, 0.6), rgba(29, 2, 40, 0.5)),
+    url("https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1925&auto=format&fit=crop");
+    background-position: center;
+    background-size: cover;
+
+
+    animation: zoomBackground 4s infinite alternate ease-in-out;
+}
+
+@keyframes zoomBackground {
+    0% {
+        transform: scale(1.4);
+    }
+    100% {
+        transform: scale(1.15); /* Aumenta 15% o tamanho da imagem */
+    }
+}
+
+
+.bi-film {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.bi-film:hover {
+    transform: rotate(15deg) scale(1.2);
+    color: #11c299;
+}
+
+.movieInitial {
+    width: 580px;
+    height: 500px;
+    background: linear-gradient(-40deg, #1a1423ae, #1b1414, #10050fdf, #030903);
+    border-radius: 17%;
+    border: 2px solid #fefcbe;
+
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    overflow: hidden;
+}
+
+.movieInitial:hover{
+    background: linear-gradient(-40deg, #2f273aae, #110d0d, #160314df, #778179);
+    transition: 6s ease;
+}
+
+.subtitleMovie {
+    background: linear-gradient(-100deg, #21034a, #000000, #33042e, #140142);
+    color: rgb(212, 246, 246);
+    border-radius: 20px;
+    padding: 10px 15px;
+    text-align: center;
+    margin-right: 10px;
+    margin-top: -25px;
+    height: 18%;
+    width: 109.5%;
+    border: 6.5px solid #d9f5c2;;
+}
+
+.subtitleMovie:hover{
+    transition: transform 1s ease;
+    transform: rotateX(0.3rad) scaleY(1.0) translateX(30px);
+    background-color: rgba(101, 3, 28, 0.763);
+    color: #9cf2a0;
+}
+
+
+.movieInitial::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(-40deg, #1b0638ae, #010402, #160314df, #d8e370);
+    opacity: 0;
+    transition: opacity 6s ease;
+    z-index: -1;
+}
+
+.movieInitial:hover::before {
+    opacity: 1; /* Faz o novo gradiente aparecer suavemente por cima */
+}
+
+input {
+    height: 35px;
+    background-color: #f3e1f1a3;
+    color: #ffffff;
+    border: none;
+    border-radius: 16px;
+    padding: 8px;
+    width: 80%;
+    font-style: bold;
+    color: #02032e;
+    font-weight: 900;
+}
+
+
+input:hover{
+    background-color: #55ac72;
+    transition: transform 0.7s ease;
+    transform: rotateX(0.2rad) scaleY(1.12) translateX(20px);
+    color: #ffffff;
+}
+
+input::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+input[type="date"]::before {
+    content: "Data assistida"; /* O texto que você quer */
+    color: white;
+    margin-right: 0.5em;
+    width: 100%;
+}
+
+input[type="date"] {
+    display: flex;
+    align-items: center;
+    color-scheme: dark;
+
+}
+
+input::placeholder {
+    font-style: italic;
+    font-weight: 400;
+
+}
+
+
+.animation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 400px;
+    height: 70px;
+    border-radius: 20px;
+    background: linear-gradient(-60deg, #6bf453, #dc2b6f, #33042e, #94409d);
+    background-size: 400% 400%;
+    animation: coresFluidas 4s ease infinite;
+}
+
+.animation:hover{
+    transition: all;
+    transform: rotateX(1.0rad) scaleY(2.1) translateX(10px);
+    column-gap: 50%;
+    color: #a5dbecf4;
+
+}
+
+
+@keyframes coresFluidas {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 100%;
+    }
+
+}
+
+
+input:user-invalid {
+    border: 2px solid #ff000085;
+    background-color: rgba(147, 58, 14, 0.478);
+}
+
+
+.topBar{
+    background: linear-gradient(-200deg, #2d0133, #470402, #0b0126, #2e0233);
+    display: flex;
+    color: #f9d8d8;
+    font-size: 30px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    height: 60px;
+    border-radius: 0px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    text-shadow: #1e0345;
+    border: #f2f6b8;
+    border: 1.8px solid;
+    cursor: pointer;
+}
+
+.topBar:hover{
+    background: linear-gradient(-60deg, #02066b, #880703, #043147, #2e0233);
+    transition: transform 0.7s ease;
+    transform: rotateX(0.4rad) scaleY(1.4) translateX(1px);
+    color: #07f3856b;
+}
+
+
+.adicionarHistorico{
+    display: flex;
+    color: #ffffff;
+    background-color: #2200a9;
+    justify-content: center;
+    align-items: center;
+    font-size: 17px;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    width: 30%;
+    height: 40px;
+    border: 1px solid #ffffff;
+    cursor :cell;
+}
+
+.adicionarHistorico:hover{
+    transition: trasnforme 0.7s ease;
+    background-color: #094d06;
+    transform: scaleY(1.1);
+}
+
+
+
+
+
+
+/* CSS DA PÁGINA DE LOGIN*/
+
+.login-page input::placeholder {
+    color: #02032e;
+}
+
+
+.login-page .movieInitial {
+    height: 420px;
+    width: 440px;
+    border: 2px solid #00d4ff;
+    padding-top: 60px; /* Dá espaço para o título que está no topo */
+    justify-content: flex-start; /* Começa a alinhar os itens do topo para baixo */
+}
+
+.login-page .subtitleMovie {
+    width: 105%; /* Ajustado para não estourar muito as bordas */
+    margin-top: 0; /* REMOVA o -120px */
+    position: absolute;
+    top: -20px; /* Faz ele "flutuar" um pouco acima da borda superior */
+    border: 8px solid rgb(1, 17, 100);
+    background-color: #32b028;
+    z-index: 10;
+}
+
+
+.login-page .register {
+    background-color: #0924ad;
+    color: #e3f1f4;
+    width: 150px;
+    padding: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid #ffffff;
+}
+
+.login-page .register:hover {
+    background-color: #ffffff;
+    color: #1e0345;
+}
+
+.movieInitial::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(-40deg, #1b0638ae, #010402, #160314df, #d8e370);
+    opacity: 0;
+    transition: opacity 6s ease;
+    z-index: -1;
+}
+
+.movieInitial:hover::before {
+    opacity: 1;
+}
+
+
+.subtitleMovieRegister {
+    background: linear-gradient(-100deg, #21034a, #000000, #33042e, #140142);
+    color: rgb(212, 246, 246);
+    border-radius: 20px;
+    padding: 10px 15px;
+    text-align: center;
+    margin-right: 10px;
+    margin-top: -25px;
+    height: 18%;
+    width: 109.5%;
+    border: 6.5px solid #d9f5c2;;
+}
+
+.subtitleMovieRegister:hover{
+    transition: transform 1s ease;
+    transform: rotateX(0.3rad) scaleY(1.0) translateX(30px);
+    background-color: rgba(101, 3, 28, 0.763);
+    color: #9cf2a0;
+}
+
+.login-page .subtitleMovie:hover {
+    transition: transform 1s ease;
+    transform: rotateX(0.3rad) scale(1.05);
+    background-color: rgba(101, 3, 28, 0.763);
+    color: #9cf2a0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* PÁGINA DE REGISTRO */
+
+
+input::placeholder {
+    color: #010345;
+    font-weight: 550;
+    font-style: bold;
+}
+
+
+.register-page .movieInitial {
+    height: 480px; /* Aumentado para caber Nome, Email e Senha */
+    width: 500px;
+    border: 2px solid #037330;
+}
+
+.register-page .subtitleMovie {
+    background: linear-gradient(-100deg, #27035a, #0d6906); /* Verde para Registro */
+    width: 115%;
+}
+
+.register-page .register {
+    background-color: #2200a9;
+    color: rgb(255, 255, 255);
+    width: 180px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid white;
+    transition: 0.5s;
+}
+
+.register-page .register:hover {
+    background-color: #0eb705;
+    transform: scale(1.1);
+    color: #02066b;
+}
+
+
+
+/* CSS PARA LISTAGEM DE FILMES */
+.movies-page {
+    display: block; /* Diferente do login/register, aqui permitimos scroll */
+    overflow-y: auto;
+    align-items: flex-start; /* Alinha o conteúdo no topo */
+}
+
+.movies-page body::before {
+    /* Mantém o fundo animado fixo enquanto você rola os filmes */
+    position: fixed;
+}
+
+/* Efeito de brilho nos cards de filme similar ao seu movieInitial */
+.movieCard {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.movieCard::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.05));
+    z-index: -1;
+}
+
+
+body.movies-page::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+
+
+    background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(45, 1, 51, 0.7)),
+    url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=2070&auto=format&fit=crop") !important;
+
+    background-position: center;
+    background-size: cover;
+    animation: zoomBackground 6s infinite alternate ease-in-out;
+}
+
+.movies-page {
+    display: block;
+    padding-top: 80px;
+    min-height: 100vh;
+}
